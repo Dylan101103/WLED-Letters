@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.0.0.0">
+	<Plugin Name="WLED Letters" Version="1.2.1">
+		<ComponentLua Name="WLEDLetters" FileName="WLEDLetters.lua"/>
+	</Plugin>
+</GMA3>
