@@ -69,3 +69,7 @@ The popup opens every time the plugin runs. Your last-used values are saved in U
 
 - **Nothing happens / no popup:** the show is probably still running an older import. Delete the plugin and import it again, then check the System Monitor for the version line.
 - **Error popup:** the plugin shows the Lua error and also prints it to the System Monitor. Please open an issue with that text and your console version (`Version` on the command line).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
