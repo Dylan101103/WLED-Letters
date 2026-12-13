@@ -46,8 +46,8 @@ The popup opens every time the plugin runs. Your last-used values are saved in U
 | First Pixel ID | 1001 | Fixture ID of LED #0, the first pixel in the data chain |
 | ID Step | 1 | FID increment per LED |
 | First LED Corner | TL | Where LED #0 is: TL / TR / BL / BR |
-| Wiring Direction | cols | `cols` for vertical runs (most 8×32 flex panels), `rows` for horizontal |
-| Zig-zag | on | Every other column or row runs backwards |
+| Wiring Direction | rows | `rows` for horizontal, `cols` for vertical |
+| Zig-zag | off | Every other column or row runs backwards |
 | Select By | Fixture | Or `Channel` if the pixels are patched with CIDs |
 | Slot Columns | 0,6,12,18,24 | Left column of each character position (0-based) |
 | Top Row | 0 | Top row of the characters |
@@ -59,7 +59,11 @@ The popup opens every time the plugin runs. Your last-used values are saved in U
 | Store whole-matrix group | on | Stored at First Group − 1 |
 | Print preview | on | ASCII preview of each glyph in the System Monitor |
 
-If letters come out mirrored or scrambled, change **First LED Corner**, **Wiring Direction** or **Zig-zag** to match your WLED 2D settings.
+### WLED 2D Matrix vs 1D Strip
+
+**If WLED is set up as a 2D Matrix** (Config → 2D Configuration), WLED remaps incoming Art-Net/sACN data itself. It expects plain rows starting at the top-left, whatever the physical wiring is. Use the defaults: **TL / rows / zig-zag off**. The letters will also look correct on a 32-wide fixture sheet in MA.
+
+**If WLED is set to 1D Strip,** the data goes to the LEDs in wiring order. Set **First LED Corner**, **Wiring Direction** and **Zig-zag** to match the physical panel. Most 8×32 flex panels are TL / cols / zig-zag on.
 
 ## Troubleshooting
 

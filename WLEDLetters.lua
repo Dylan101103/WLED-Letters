@@ -28,10 +28,13 @@ local CONFIG = {
   SELECT_WORD  = "Fixture", -- or "Channel" if you patched with CIDs
 
   -- How the LED chain runs through the matrix (match WLED 2D setup)
-  -- (defaults match the common 8x32 flex panels: columns, zig-zag)
+  -- If WLED has the panel set up as a 2D Matrix, WLED remaps incoming
+  -- Art-Net/sACN itself and expects plain rows from the top-left
+  -- (TL / rows / no zig-zag) whatever the physical wiring is.
+  -- Only match the physical wiring if WLED is set to "1D Strip".
   START_CORNER = "TL",    -- where LED #0 is: "TL", "TR", "BL", "BR"
-  ORDER        = "cols",  -- "rows" (horizontal) or "cols" (vertical)
-  SERPENTINE   = true,    -- true if every other row/column runs backwards
+  ORDER        = "rows",  -- "rows" (horizontal) or "cols" (vertical)
+  SERPENTINE   = false,   -- true if every other row/column runs backwards
 
   -- Letter placement / size
   -- Each character is 5 wide x 8 tall. A "slot" is one character
@@ -200,7 +203,7 @@ local TEXT_FIELDS = {
 }
 local CHOICES = {
   {"START_CORNER", "First LED Corner", {"TL", "TR", "BL", "BR"}},
-  {"ORDER",        "Wiring Direction", {"cols", "rows"}},
+  {"ORDER",        "Wiring Direction", {"rows", "cols"}},
   {"SELECT_WORD",  "Select By",        {"Fixture", "Channel"}},
 }
 local TOGGLES = {
@@ -346,7 +349,7 @@ end
 ---------------------------------------------------------------
 -- Main
 ---------------------------------------------------------------
-local VERSION = "1.2.1"
+local VERSION = "1.3.0"
 
 local function run()
   loadSaved()
